@@ -2,9 +2,9 @@ class DroneModel
 {
     public string Name { get; set; }
     public int MaxCheckPoints { get; set; }
-    public double DelayMs { get; set; }
+    public int DelayMs { get; set; }
 
-    public DroneModel(string name, int maxCheckPoints, double delayMs)
+    public DroneModel(string name, int maxCheckPoints, int  delayMs)
     {
         Name = name;
         MaxCheckPoints = maxCheckPoints;
