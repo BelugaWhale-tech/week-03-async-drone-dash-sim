@@ -1,0 +1,48 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DroneControlTower.Api", "DroneControlTower.Api\DroneControlTower.Api.csproj", "{3673F6F0-8642-49FD-83DB-30DD9689BE56}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DroneSimulator.Console", "DroneSimulator.Console\DroneSimulator.Console.csproj", "{9E7FC2BC-5FD6-4C40-9038-7F487D7153CF}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Debug|x64 = Debug|x64
+		Debug|x86 = Debug|x86
+		Release|Any CPU = Release|Any CPU
+		Release|x64 = Release|x64
+		Release|x86 = Release|x86
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{3673F6F0-8642-49FD-83DB-30DD9689BE56}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{3673F6F0-8642-49FD-83DB-30DD9689BE56}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{3673F6F0-8642-49FD-83DB-30DD9689BE56}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{3673F6F0-8642-49FD-83DB-30DD9689BE56}.Debug|x64.Build.0 = Debug|Any CPU
+		{3673F6F0-8642-49FD-83DB-30DD9689BE56}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{3673F6F0-8642-49FD-83DB-30DD9689BE56}.Debug|x86.Build.0 = Debug|Any CPU
+		{3673F6F0-8642-49FD-83DB-30DD9689BE56}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{3673F6F0-8642-49FD-83DB-30DD9689BE56}.Release|Any CPU.Build.0 = Release|Any CPU
+		{3673F6F0-8642-49FD-83DB-30DD9689BE56}.Release|x64.ActiveCfg = Release|Any CPU
+		{3673F6F0-8642-49FD-83DB-30DD9689BE56}.Release|x64.Build.0 = Release|Any CPU
+		{3673F6F0-8642-49FD-83DB-30DD9689BE56}.Release|x86.ActiveCfg = Release|Any CPU
+		{3673F6F0-8642-49FD-83DB-30DD9689BE56}.Release|x86.Build.0 = Release|Any CPU
+		{9E7FC2BC-5FD6-4C40-9038-7F487D7153CF}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{9E7FC2BC-5FD6-4C40-9038-7F487D7153CF}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{9E7FC2BC-5FD6-4C40-9038-7F487D7153CF}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{9E7FC2BC-5FD6-4C40-9038-7F487D7153CF}.Debug|x64.Build.0 = Debug|Any CPU
+		{9E7FC2BC-5FD6-4C40-9038-7F487D7153CF}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{9E7FC2BC-5FD6-4C40-9038-7F487D7153CF}.Debug|x86.Build.0 = Debug|Any CPU
+		{9E7FC2BC-5FD6-4C40-9038-7F487D7153CF}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{9E7FC2BC-5FD6-4C40-9038-7F487D7153CF}.Release|Any CPU.Build.0 = Release|Any CPU
+		{9E7FC2BC-5FD6-4C40-9038-7F487D7153CF}.Release|x64.ActiveCfg = Release|Any CPU
+		{9E7FC2BC-5FD6-4C40-9038-7F487D7153CF}.Release|x64.Build.0 = Release|Any CPU
+		{9E7FC2BC-5FD6-4C40-9038-7F487D7153CF}.Release|x86.ActiveCfg = Release|Any CPU
+		{9E7FC2BC-5FD6-4C40-9038-7F487D7153CF}.Release|x86.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal
