@@ -10,3 +10,9 @@ Vi bygger en "Async Drone Dash" Simulator.
 * Ett kontrolltårn- API som leverer ruteinfo, vær og midlertidige restriksjoner(som kan påvirke forsinkelser eller gi feil)
 ## FellesModell## 
 DroneModel: Name(string), MaxCheckPoints(int), DelayMS(int)
+
+## ##
+
+## ArbeidsFlyt?##
+Har startet på selve prosjektet, laget consoleapp for å håndtere kjøring av programmet, og en webapi for å håndtere HTTP requests. 
+Har lagt til en class for DroneModel. 
