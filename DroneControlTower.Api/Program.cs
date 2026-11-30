@@ -16,7 +16,7 @@ app.UseHttpsRedirection();
 
 var summaries = new[]
 {
-    "Freezing", "Bracing", "Chilly", "Cool", "Mild", "Warm", "Balmy", "Hot", "Sweltering", "Scorching"
+    "Frysende", "Stiv kuling", "Kjølig", "Mildt", "Varmt", "Lummert", "Sterk medvind", "Sterk motvind", "Regn", "Snø",
 };
 
 app.MapGet("/weatherforecast", () =>
