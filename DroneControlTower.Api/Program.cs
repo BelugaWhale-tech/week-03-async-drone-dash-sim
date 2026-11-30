@@ -14,32 +14,30 @@ if (app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 
-var summaries = new[]
+var weatherConditions = new[]
 {
-    "Frysende", "Stiv kuling", "Kjølig", "Mildt", "Varmt", "Lummert", "Sterk medvind", "Sterk motvind", "Regn", "Snø",
+    "Frysende", "Stiv kuling", "Kjølig", "Mildt", "Varmt", "Lummert", "Regn", "Snø",
 };
 
-app.MapGet("/weatherforecast", () =>
+
+app.MapGet("api/routeinfo", (string droneName, List<string> checkpoints) =>
 {
-    var forecast =  Enumerable.Range(1, 5).Select(index =>
-        new WeatherForecast
-        (
-            DateOnly.FromDateTime(DateTime.Now.AddDays(index)),
-            Random.Shared.Next(-20, 55),
-            summaries[Random.Shared.Next(summaries.Length)]
-        ))
-        .ToArray();
-    return forecast;
-})
-.WithName("GetWeatherForecast");
+    var random = new Random();
+    var weather = new WeatherInfo(
+        Condition: weatherConditions[random.Next(weatherConditions.Length)],
+        WindEffect: random.Next(0, 2) == 0 ? "Motvind" : "Medvind"
+    );
+
+    var restrictions = new RestrictionsInfo(
+        IsRestricted: random.Next(0, 2) == 0,
+        ExtraDelayMS: random.Next(100, 1000)
+    );
+
+    return new RouteInfo(droneName, checkpoints, weather, restrictions);
+});
 
 app.Run();
 
-record WeatherForecast(DateOnly Date, int TemperatureC, string? Summary)
-{
-    public int TemperatureF => 32 + (int)(TemperatureC / 0.5556);
-}
-
-record RouteInfo(string DroneName, string Checkpoints, WeatherInfo Weather, RestrictionsInfo Restrictions);
+record RouteInfo(string DroneName, List<string> Checkpoints, WeatherInfo Weather, RestrictionsInfo Restrictions);
 record WeatherInfo(string Condition, string WindEffect);
 record RestrictionsInfo(bool IsRestricted, int ExtraDelayMS);
