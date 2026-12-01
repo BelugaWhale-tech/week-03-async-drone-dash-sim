@@ -17,6 +17,7 @@ DroneModel: Name(string), MaxCheckPoints(int), DelayMS(int)
 ## ArbeidsFlyt?##
 Har startet på selve prosjektet, laget consoleapp for å håndtere kjøring av programmet, og en webapi for å håndtere HTTP requests. 
 Har lagt til en class for DroneModel. 
+Mye gjort, klart å hente fra API til konsollen, får skriv ut informasjonen fra dronen, det er da hele JSON teksten, jobbber mot å gjøre JSON om til ett objekt. Planen er å lage C# typer i console-appen som speiler JSON struktiren. 
 
 ##
 Skal vi lage en shared prosjekt eller beholde det som det står nå? vurderingssak, ikke nødvendig i forhold til oppgaveteksten?
