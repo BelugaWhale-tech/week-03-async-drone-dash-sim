@@ -16,11 +16,11 @@ app.UseHttpsRedirection();
 
 var weatherConditions = new[]
 {
-    "Frysende", "Stiv kuling", "Kjølig", "Mildt", "Varmt", "Lummert", "Regn", "Snø",
+    "Frysende", "Kjølig", "Mildt", "Varmt", "Lummert", "Regn", "Snø",
 };
 
 
-app.MapGet("api/routeinfo", (string droneName, List<string> checkpoints) =>
+app.MapGet("api/routeinfo", () =>
 {
     var random = new Random();
     var weather = new WeatherInfo(
@@ -28,12 +28,12 @@ app.MapGet("api/routeinfo", (string droneName, List<string> checkpoints) =>
         WindEffect: random.Next(0, 2) == 0 ? "Motvind" : "Medvind"
     );
 
-    var restrictions = new RestrictionsInfo(
-        IsRestricted: random.Next(0, 2) == 0,
-        ExtraDelayMS: random.Next(100, 1000)
-    );
+    var isRestricted = random.Next(0, 2) == 0;
+    var extraDelayMS = random.Next(100, 1000);
 
-    return new RouteInfo(droneName, checkpoints, weather, restrictions);
+    var restrictions = new RestrictionsInfo(isRestricted, extraDelayMS);
+
+    return new RouteInfo(DroneName: "Drone 1", Checkpoints: new List<string> { "Checkpoint 1", "Checkpoint 2" }, Weather: weather, Restrictions: restrictions);
 });
 
 app.Run();

@@ -18,8 +18,9 @@ DroneModel: Name(string), MaxCheckPoints(int), DelayMS(int)
 Har startet på selve prosjektet, laget consoleapp for å håndtere kjøring av programmet, og en webapi for å håndtere HTTP requests. 
 Har lagt til en class for DroneModel. 
 
-Skal vi lage en shared prosjekt eller beholde det som det står nå? vurderingssak, ikke nødvendig i forhold til oppgaveteksten?
 ##
+Skal vi lage en shared prosjekt eller beholde det som det står nå? vurderingssak, ikke nødvendig i forhold til oppgaveteksten?
+Aldri lært om .shared heller, best å la det ligge. 
 dotnet new classlib -n DroneSimulator.Shared
 dotnet sln week-03-async-drone-dash-sim.sln add DroneSimulator.Shared/DroneSimulator.Shared.csproj
 dotnet add DroneSimulator.Console/DroneSimulator.Console.csproj reference DroneSimulator.Shared/DroneSimulator.Shared.csproj
