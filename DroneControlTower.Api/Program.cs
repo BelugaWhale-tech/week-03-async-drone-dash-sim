@@ -29,7 +29,11 @@ app.MapGet("api/routeinfo", () =>
     );
 
     var isRestricted = random.Next(0, 2) == 0;
-    var extraDelayMS = random.Next(100, 1000);
+    var extraDelayMS = 0;
+    if(isRestricted)
+    {
+        extraDelayMS = random.Next(100, 1000);
+    }
 
     var restrictions = new RestrictionsInfo(isRestricted, extraDelayMS);
 
