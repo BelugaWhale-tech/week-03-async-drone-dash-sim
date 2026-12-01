@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("DroneControlTower.Api")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+26caf011331635786a400cb84f5a1f9813ba21a4")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+a07073732199bf0748b92d9c8bc72dcb43a9743d")]
 [assembly: System.Reflection.AssemblyProductAttribute("DroneControlTower.Api")]
 [assembly: System.Reflection.AssemblyTitleAttribute("DroneControlTower.Api")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
