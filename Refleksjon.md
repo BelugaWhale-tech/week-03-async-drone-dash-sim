@@ -32,3 +32,4 @@ alle dronene skal starte sammtidig, fiks så alle får lik oppstart men fullfør
 Mangler delayMS fra weatherAPI, forsinkelser må regnes ut. 
 delay() og .waits brukes der det gir mening
 
+trenger melding for når dronene har nådd siste mål, skriv it navn på droner og progress

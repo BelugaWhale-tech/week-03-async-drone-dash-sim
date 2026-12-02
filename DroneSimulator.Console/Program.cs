@@ -1,4 +1,5 @@
 ﻿using System.ComponentModel;
+using System.Dynamic;
 using System.Net.Http.Json;
 using System.Runtime.CompilerServices;
 
@@ -25,19 +26,23 @@ static HttpClient DroneDashClient()
     if(routeOut is not null) 
     {
         Console.WriteLine("## DRONES ARE WAITING ##");
-        
+        var flights = droneGarage.Select(drone => FlyDroneAsync(drone,routeOut));
+        await Task.WhenAll(flights);
     }
     static async Task FlyDroneAsync(DroneModel drone, RouteInfo route)
     {
+        if (route.Restrictions.IsRestricted)
+        {
+            drone.DelayMs = + route.Restrictions.ExtraDelayMS; // skal legge til ekstra delay basert på værinformasjon fra API'et
+        }
+
         Console.WriteLine($"{drone.Name} prepearing for fligth");
         await Task.Delay(drone.DelayMs);
         foreach(var checkpoint in route.Checkpoints.Take(drone.MaxCheckPoints))
             {   
-                Console.WriteLine("Drone nearing checkpoint");
+                //Console.WriteLine($"Drone {drone.Name} traveling...");
                 await Task.Delay(drone.DelayMs);
-                Console.WriteLine($"Drone reached {checkpoint}");
-                await Task.Delay(drone.DelayMs);
-
+                Console.WriteLine($"Drone {drone.Name} reached {checkpoint}");
             }   
     }
 }
