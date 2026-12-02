@@ -22,7 +22,7 @@ static HttpClient DroneDashClient()
     //routeOut henter ut informasjonen sin fra RouteInfo, 
     var routeOut = await DroneDashClient().GetFromJsonAsync<RouteInfo> ("api/routeinfo");
 
-    if(routeOut is not null)//sjekker om routeOut ikke er null 
+    if(routeOut is not null) 
     {
         Console.WriteLine("## DRONES ARE WAITING ##");
 
@@ -30,12 +30,10 @@ static HttpClient DroneDashClient()
         {
             Console.WriteLine($"{drone.Name} prepearing for fligth");
             await Task.Delay(drone.DelayMs);
-            foreach(var checkpoint in routeOut.Checkpoints)
+            foreach(var checkpoint in routeOut.Checkpoints.Take(drone.MaxCheckPoints))
                 {   
 
                     Console.WriteLine("Drone nearing checkpoint");
-                    
-                    routeOut.Checkpoints.Take(drone.MaxCheckPoints);
 
                     await Task.Delay(drone.DelayMs);
                     Console.WriteLine($"Drone reached {checkpoint}");
