@@ -1,4 +1,5 @@
 ﻿using System.ComponentModel;
+using System.Diagnostics;
 using System.Dynamic;
 using System.Net.Http.Json;
 using System.Runtime.CompilerServices;
@@ -26,12 +27,17 @@ static HttpClient DroneDashClient()
     if(routeOut is not null) 
     {
         Console.WriteLine("## DRONES ARE WAITING ##");
+
         var flights = droneGarage.Select(drone => FlyDroneAsync(drone,routeOut));
+
+        
         await Task.WhenAll(flights);
         
     }
     static async Task FlyDroneAsync(DroneModel drone, RouteInfo route)
     {   
+        Stopwatch stopWatch = new Stopwatch();
+
         int calculatedDelay = drone.DelayMs;
         if (route.Restrictions.IsRestricted)
         {
@@ -42,12 +48,14 @@ static HttpClient DroneDashClient()
         foreach(var checkpoint in route.Checkpoints.Take(drone.MaxCheckPoints))
             {   
                 //Console.WriteLine($"Drone {drone.Name} traveling...");
+                stopWatch.Start();
                 await Task.Delay(calculatedDelay);
                 Console.WriteLine($"Drone {drone.Name} reached {checkpoint}");
+                stopWatch.Stop();
             }   
     }
 }
-record FlightComplete(string DroneName, List<string> Checkpoints, WeatherInfo Weather, RestrictionsInfo Restrictions);
+record FlightComplete(string DroneName, List<string> Checkpoints, WeatherInfo Weather, RestrictionsInfo Restrictions, TimeSpan RecordedFlightTime);
 record RouteInfo(string DroneName, List<string> Checkpoints, WeatherInfo Weather, RestrictionsInfo Restrictions);//RouteInfo innholder WheaterInfo og RestrictionsInfo
 record WeatherInfo(string Condition, string WindEffect);
 record RestrictionsInfo(bool IsRestricted, int ExtraDelayMS);
