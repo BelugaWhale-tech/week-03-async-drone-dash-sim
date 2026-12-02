@@ -35,6 +35,7 @@ static HttpClient DroneDashClient()
     static async Task FlyDroneAsync(DroneModel drone, RouteInfo route)
     {   
         Stopwatch stopWatch = new Stopwatch();
+        TimeSpan ts = stopWatch.Elapsed;
 
         int calculatedDelay = drone.DelayMs;
         if (route.Restrictions.IsRestricted)
@@ -50,6 +51,7 @@ static HttpClient DroneDashClient()
                 await Task.Delay(calculatedDelay);
                 Console.WriteLine($"Drone {drone.Name} reached {checkpoint}");
                 stopWatch.Stop();
+                
             }   
     }
 }
