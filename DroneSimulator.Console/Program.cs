@@ -29,10 +29,14 @@ static HttpClient DroneDashClient()
         var flights = droneGarage.Select(drone => FlyDroneAsync(drone,routeOut));
 
         
-        var completedFlights = Task.WhenAll(flights);
+        var completedFlights =await Task.WhenAll(flights);
+        foreach(var flightLog in completedFlights)
+        {
+            
+        }
         
     }
-    static async Task FlyDroneAsync(DroneModel drone, RouteInfo route)
+    static async Task<FlightComplete> FlyDroneAsync(DroneModel drone, RouteInfo route)
     {   
         Stopwatch stopWatch = new Stopwatch();
 
@@ -58,8 +62,7 @@ static HttpClient DroneDashClient()
             }  
         stopWatch.Stop(); 
         TimeSpan timeSpan = stopWatch.Elapsed;
-        return FlightComplete(drone.Name, route.Checkpoints, route.Weather, route.Restrictions, stopWatch.Elapsed);
-        
+        return new FlightComplete(drone.Name, route.Checkpoints.Take(drone.MaxCheckPoints).ToList(), route.Weather, route.Restrictions, stopWatch.Elapsed);
     }
 }
 record FlightComplete(string DroneName, List<string> Checkpoints, WeatherInfo Weather, RestrictionsInfo Restrictions, TimeSpan RecordedFlightTime);
