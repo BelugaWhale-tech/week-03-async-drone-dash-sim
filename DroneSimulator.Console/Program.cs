@@ -18,12 +18,6 @@ static HttpClient DroneDashClient()
         droneGarage.Add(new DroneModel("Charlie", 3, 5000));
 }
 
- var droneI = new DroneModel("AlphaD", 4, 1000);
- var droneII = new DroneModel("BetaD", 3, 2300);
- var droneIII = new DroneModel("CharlieD", 6, 4000);
- Console.WriteLine(droneI);
- Console.WriteLine(droneII);
-
 {
     //routeOut henter ut informasjonen sin fra RouteInfo, 
     var routeOut = await DroneDashClient().GetFromJsonAsync<RouteInfo> ("api/routeinfo"); // legger http kallet til en variabel? 
@@ -35,15 +29,14 @@ static HttpClient DroneDashClient()
         foreach(DroneModel drone in droneGarage)
         {
             
+            foreach(var checkpoint in routeOut.Checkpoints)
+                {
+                    Console.WriteLine("Drone nearing checkpoint");
+            
+                    Console.WriteLine($"Drone reached {checkpoint}");
+                }
         }
 
-       foreach(var checkpoint in routeOut.Checkpoints)
-        {
-            Console.WriteLine("Drone nearing checkpoint");
-            await Task.Delay(droneI.DelayMs);
-            Console.WriteLine($"Drone reached {checkpoint}");
-        }
-       // lag en liste med droner
     }
 }
 
