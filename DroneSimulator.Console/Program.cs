@@ -1,4 +1,5 @@
-﻿using System.Net.Http.Json;
+﻿using System.ComponentModel;
+using System.Net.Http.Json;
 using System.Runtime.CompilerServices;
 
 
@@ -10,14 +11,16 @@ static HttpClient DroneDashClient()
      httpClient.BaseAddress = new Uri("http://localhost:5142");
      return httpClient;
  }
- List<DroneModel> droneGarage = new List<DroneModel>
+ List<DroneModel> droneGarage = new List<DroneModel>();
  {
-    droneI = new DroneModel("AlphaD", 4, 1000)
-    droneII = new DroneModel("BetaD", 3, 2300)
-    droneIII = new DroneModel("CharlieD", 6, 4000)
-    
- };
+        droneGarage.Add(new DroneModel("Alpha", 4, 1500));
+        droneGarage.Add(new DroneModel("Beta", 6, 2500));
+        droneGarage.Add(new DroneModel("Charlie", 3, 5000));
+}
 
+ var droneI = new DroneModel("AlphaD", 4, 1000);
+ var droneII = new DroneModel("BetaD", 3, 2300);
+ var droneIII = new DroneModel("CharlieD", 6, 4000);
  Console.WriteLine(droneI);
  Console.WriteLine(droneII);
 
@@ -29,7 +32,10 @@ static HttpClient DroneDashClient()
     {
         Console.WriteLine("## DRONES ARE WAITING ##");
 
-        foreach(DroneModel drone in ) 
+        foreach(DroneModel drone in droneGarage)
+        {
+            
+        }
 
        foreach(var checkpoint in routeOut.Checkpoints)
         {
