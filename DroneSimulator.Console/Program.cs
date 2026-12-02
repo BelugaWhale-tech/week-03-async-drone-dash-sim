@@ -20,7 +20,7 @@ static HttpClient DroneDashClient()
 
 {
     //routeOut henter ut informasjonen sin fra RouteInfo, 
-    var routeOut = await DroneDashClient().GetFromJsonAsync<RouteInfo> ("api/routeinfo"); // legger http kallet til en variabel? 
+    var routeOut = await DroneDashClient().GetFromJsonAsync<RouteInfo> ("api/routeinfo");
 
     if(routeOut is not null)//sjekker om routeOut ikke er null 
     {
@@ -29,12 +29,18 @@ static HttpClient DroneDashClient()
         foreach(DroneModel drone in droneGarage)
         {
             Console.WriteLine($"{drone.Name} prepearing for fligth");
-            Task.Delay(2000).Wait();
+            await Task.Delay(drone.DelayMs);
             foreach(var checkpoint in routeOut.Checkpoints)
-                {
+                {   
+
                     Console.WriteLine("Drone nearing checkpoint");
-                    Task.Delay(2000).Wait();
+                    
+                    routeOut.Checkpoints.Take(drone.MaxCheckPoints);
+
+                    await Task.Delay(drone.DelayMs);
                     Console.WriteLine($"Drone reached {checkpoint}");
+                    await Task.Delay(drone.DelayMs);
+
                 }// dronene skal kunne kjøre samtidig, dronene skal hente data fra værAPIen og få delayMS basert på data derfra 
         }
 

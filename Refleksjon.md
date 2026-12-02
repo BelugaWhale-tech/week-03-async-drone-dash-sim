@@ -26,3 +26,9 @@ dotnet new classlib -n DroneSimulator.Shared
 dotnet sln week-03-async-drone-dash-sim.sln add DroneSimulator.Shared/DroneSimulator.Shared.csproj
 dotnet add DroneSimulator.Console/DroneSimulator.Console.csproj reference DroneSimulator.Shared/DroneSimulator.Shared.csproj
 ##
+
+Gjelder dronegarage og checkpoint:
+alle dronene skal starte sammtidig, fiks så alle får lik oppstart men fullfører separat basert på checkpoitns og msDelay
+Mangler delayMS fra weatherAPI, forsinkelser må regnes ut. 
+delay() og .waits brukes der det gir mening
+
