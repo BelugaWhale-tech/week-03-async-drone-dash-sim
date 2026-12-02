@@ -33,3 +33,5 @@ Mangler delayMS fra weatherAPI, forsinkelser må regnes ut.
 delay() og .waits brukes der det gir mening
 
 trenger melding for når dronene har nådd siste mål, skriv it navn på droner og progress
+
+føler jeg har steady progress. nå kjører dronene async uavhengig av hverandre, dataen fra turen blir lagret og kan skrives ut til terminal, den henter vær verdier fra API.

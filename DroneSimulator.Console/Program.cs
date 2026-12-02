@@ -32,9 +32,11 @@ static HttpClient DroneDashClient()
         var completedFlights =await Task.WhenAll(flights);
         foreach(var flightLog in completedFlights)
         {
-            Console.WriteLine($"{flightLog.DroneName}");
-            Console.WriteLine($"{flightLog.Weather.Condition}");
-            Console.WriteLine($"{flightLog.RecordedFlightTime}");
+            Console.WriteLine($"Drone: {flightLog.DroneName}");
+            Console.WriteLine($"Vær: {flightLog.Weather.Condition}. {flightLog.Weather.WindEffect} gir {flightLog.Restrictions.ExtraDelayMS} ekstra milisekunder");
+            Console.WriteLine($"Reise tid: {flightLog.RecordedFlightTime}");
+            Console.WriteLine($"Antall Checkpoints: {flightLog.Checkpoints.Count}");
+
         }
         
     }
@@ -55,7 +57,6 @@ static HttpClient DroneDashClient()
 
         foreach(var checkpoint in route.Checkpoints.Take(drone.MaxCheckPoints))
             {   
-                //Console.WriteLine($"Drone {drone.Name} traveling...");
             
                 await Task.Delay(calculatedDelay);
                 Console.WriteLine($"Drone {drone.Name} reached {checkpoint}");
