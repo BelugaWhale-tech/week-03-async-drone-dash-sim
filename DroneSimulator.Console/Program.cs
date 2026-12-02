@@ -28,13 +28,14 @@ static HttpClient DroneDashClient()
 
         foreach(DroneModel drone in droneGarage)
         {
-            
+            Console.WriteLine($"{drone.Name} prepearing for fligth");
+            Task.Delay(2000).Wait();
             foreach(var checkpoint in routeOut.Checkpoints)
                 {
                     Console.WriteLine("Drone nearing checkpoint");
-            
+                    Task.Delay(2000).Wait();
                     Console.WriteLine($"Drone reached {checkpoint}");
-                }
+                }// dronene skal kunne kjøre samtidig, dronene skal hente data fra værAPIen og få delayMS basert på data derfra 
         }
 
     }
