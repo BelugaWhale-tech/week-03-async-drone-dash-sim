@@ -28,25 +28,26 @@ static HttpClient DroneDashClient()
         Console.WriteLine("## DRONES ARE WAITING ##");
         var flights = droneGarage.Select(drone => FlyDroneAsync(drone,routeOut));
         await Task.WhenAll(flights);
+        
     }
     static async Task FlyDroneAsync(DroneModel drone, RouteInfo route)
-    {
+    {   
+        int calculatedDelay = drone.DelayMs;
         if (route.Restrictions.IsRestricted)
         {
-            drone.DelayMs = + route.Restrictions.ExtraDelayMS; // skal legge til ekstra delay basert på værinformasjon fra API'et
+            calculatedDelay = drone.DelayMs + route.Restrictions.ExtraDelayMS; //legger sammen delays til en samlet delay variabel? 
         }
 
         Console.WriteLine($"{drone.Name} prepearing for fligth");
-        await Task.Delay(drone.DelayMs);
         foreach(var checkpoint in route.Checkpoints.Take(drone.MaxCheckPoints))
             {   
                 //Console.WriteLine($"Drone {drone.Name} traveling...");
-                await Task.Delay(drone.DelayMs);
+                await Task.Delay(calculatedDelay);
                 Console.WriteLine($"Drone {drone.Name} reached {checkpoint}");
             }   
     }
 }
-
+record FlightComplete(string DroneName, List<string> Checkpoints, WeatherInfo Weather, RestrictionsInfo Restrictions);
 record RouteInfo(string DroneName, List<string> Checkpoints, WeatherInfo Weather, RestrictionsInfo Restrictions);//RouteInfo innholder WheaterInfo og RestrictionsInfo
 record WeatherInfo(string Condition, string WindEffect);
 record RestrictionsInfo(bool IsRestricted, int ExtraDelayMS);
