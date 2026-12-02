@@ -32,8 +32,7 @@ static HttpClient DroneDashClient()
             await Task.Delay(drone.DelayMs);
             foreach(var checkpoint in routeOut.Checkpoints.Take(drone.MaxCheckPoints))
                 {   
-
-                    Console.WriteLine("Drone nearing checkpoint");
+                     Console.WriteLine("Drone nearing checkpoint");
 
                     await Task.Delay(drone.DelayMs);
                     Console.WriteLine($"Drone reached {checkpoint}");
@@ -42,6 +41,19 @@ static HttpClient DroneDashClient()
                 }// dronene skal kunne kjøre samtidig, dronene skal hente data fra værAPIen og få delayMS basert på data derfra 
         }
 
+    }
+    static async Task FlyDroneAsync(DroneModel drone, RouteInfo route)
+    {
+        Console.WriteLine($"{drone.Name} prepearing for fligth");
+        await Task.Delay(drone.DelayMs);
+        foreach(var checkpoint in routeOut.Checkpoints.Take(drone.MaxCheckPoints))
+            {   
+                Console.WriteLine("Drone nearing checkpoint");
+                await Task.Delay(drone.DelayMs);
+                Console.WriteLine($"Drone reached {checkpoint}");
+                await Task.Delay(drone.DelayMs);
+
+            }   
     }
 }
 
