@@ -32,7 +32,9 @@ static HttpClient DroneDashClient()
         var completedFlights =await Task.WhenAll(flights);
         foreach(var flightLog in completedFlights)
         {
-            
+            Console.WriteLine($"{flightLog.DroneName}");
+            Console.WriteLine($"{flightLog.Weather.Condition}");
+            Console.WriteLine($"{flightLog.RecordedFlightTime}");
         }
         
     }
