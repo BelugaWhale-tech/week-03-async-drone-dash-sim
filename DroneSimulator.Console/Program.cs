@@ -10,8 +10,10 @@ static HttpClient DroneDashClient()
      return httpClient;
  }
 
- var droneI = new DroneModel("The Drone", 4, 400);
+ var droneI = new DroneModel("The Drone", 4, 1000);
+ var droneII = new DroneModel("Drone", 3, 500);
  Console.WriteLine(droneI);
+ Console.WriteLine(droneII);
 
 {
     //routeOut henter ut informasjonen sin fra RouteInfo, 
@@ -19,12 +21,21 @@ static HttpClient DroneDashClient()
 
     if(routeOut is not null)//sjekker om routeOut ikke er null 
     {
-        Console.WriteLine(routeOut.DroneName);
+        Console.WriteLine($"{droneI.Name} on route");
+
+       foreach(var checkpoint in routeOut.Checkpoints)
+        {
+            Console.WriteLine("Drone nearing checkpoint");
+            await Task.Delay(droneI.DelayMs);
+            Console.WriteLine($"Drone reached {checkpoint}");
+        }
+       
+       /* Console.WriteLine(routeOut.DroneName);
         Console.WriteLine(string.Join(", ", routeOut.Checkpoints));
         Console.WriteLine(routeOut.Weather.Condition);
         Console.WriteLine(routeOut.Weather.WindEffect);
         Console.WriteLine(routeOut.Restrictions.IsRestricted);
-        Console.WriteLine(routeOut.Restrictions.ExtraDelayMS);
+        Console.WriteLine(routeOut.Restrictions.ExtraDelayMS);*/
     }
 }
 

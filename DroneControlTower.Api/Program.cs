@@ -1,12 +1,9 @@
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
-// Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
 
 var app = builder.Build();
 
-// Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
@@ -25,7 +22,7 @@ app.MapGet("api/routeinfo", () =>
     var random = new Random();
     var weather = new WeatherInfo(
         Condition: weatherConditions[random.Next(weatherConditions.Length)],
-        WindEffect: random.Next(0, 2) == 0 ? "Motvind" : "Medvind"
+        WindEffect: random.Next(0, 2) == 0 ? "Medvind" : "Motvind"
     );
 
     var isRestricted = random.Next(0, 2) == 0;
@@ -33,12 +30,12 @@ app.MapGet("api/routeinfo", () =>
     
     if(isRestricted)
     {
-        extraDelayMS = random.Next(100, 1000);
+        extraDelayMS = random.Next(100, 1001);
     }
 
     var restrictions = new RestrictionsInfo(isRestricted, extraDelayMS);
 
-    return new RouteInfo(DroneName: "Drone 1", Checkpoints: new List<string> { "Checkpoint 1", "Checkpoint 2" }, Weather: weather, Restrictions: restrictions);
+    return new RouteInfo(DroneName: "Drone 1", Checkpoints: new List<string> { "Checkpoint 1", "Checkpoint 2", "Checkpoint 3", "Checkpoint 4", "Checkpoint 5", "Checkpoint 6" }, Weather: weather, Restrictions: restrictions);
 });
 
 app.Run();
