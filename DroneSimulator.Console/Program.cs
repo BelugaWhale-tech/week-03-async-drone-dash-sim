@@ -1,5 +1,6 @@
 ﻿using System.Diagnostics;
 using System.Net.Http.Json;
+using System.Security.Cryptography.X509Certificates;
 
 
 
@@ -38,8 +39,15 @@ static HttpClient DroneDashClient()
             Console.WriteLine($"Antall Checkpoints: {flightLog.Checkpoints.Count}");
 
         }
-        
+
+        List<Thread> syncGarage = new List<Thread>();
+        foreach(var syncDrones in droneGarage)
+        {
+            var thread = new Thread(() => FlyDroneSync (syncDrones, routeOut));
+        }
     }
+
+
     static async Task<FlightComplete> FlyDroneAsync(DroneModel drone, RouteInfo route)
     {   
         Stopwatch stopWatch = new Stopwatch();
@@ -66,8 +74,36 @@ static HttpClient DroneDashClient()
         stopWatch.Stop(); 
         TimeSpan timeSpan = stopWatch.Elapsed;
         return new FlightComplete(drone.Name, route.Checkpoints.Take(drone.MaxCheckPoints).ToList(), route.Weather, route.Restrictions, stopWatch.Elapsed);
+
+        
     }
-}
+    static void FlyDroneSync(DroneModel drone, RouteInfo route)
+    {
+        Stopwatch stopWatch = new Stopwatch();
+
+        int calculatedDelay = drone.DelayMs;
+
+        if (route.Restrictions.IsRestricted)
+        {
+            calculatedDelay = drone.DelayMs + route.Restrictions.ExtraDelayMS; //legger sammen delays til en samlet delay variabel? 
+        }
+
+        Console.WriteLine($"Syncdrone {drone.Name} prepearing for flight");
+    
+
+    
+    
+    
+    
+        foreach(var checkpoint in route.Checkpoints.Take(drone.MaxCheckPoints))
+        {    
+            Thread.Sleep(calculatedDelay);
+            Console.WriteLine($"SyncroDrone {drone.Name} reached {checkpoint}");
+        }
+
+    }
+}  
+
 record FlightComplete(string DroneName, List<string> Checkpoints, WeatherInfo Weather, RestrictionsInfo Restrictions, TimeSpan RecordedFlightTime);
 record RouteInfo(string DroneName, List<string> Checkpoints, WeatherInfo Weather, RestrictionsInfo Restrictions);//RouteInfo innholder WheaterInfo og RestrictionsInfo
 record WeatherInfo(string Condition, string WindEffect);
