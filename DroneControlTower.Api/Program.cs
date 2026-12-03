@@ -13,7 +13,7 @@ app.UseHttpsRedirection();
 
 var weatherConditions = new[]
 {
-    "Frysende", "Kjølig", "Mildt", "Varmt", "Lummert", "Regn", "Snø",
+    "Kaldt", "Kjølig", "Mildt", "Varmt", "Lummert",
 };
 
 

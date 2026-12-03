@@ -4,6 +4,10 @@ Bygg en simulator der flere "LeveringsDroner" flyr ruter, henter data fra en kon
 * async/ await + Task.Whenall(moderne synkronitet)
 og å konsumere en ekstern eller selvhosted HTTP- tjeneste asynkront med HTTPClient.
 
+## Tanker ##
+Jo mer kode som kommer jo vanskeligere blir det å holde oversikt? 
+Jeg burde delt prosjektet opp i sikkelig mappestruktur mest for min egen del. kanskje ikke nødvendig mtp størrelsen, men jeg hadde nok hatt nytte av det.
+
 ## Setting ##
 Vi bygger en "Async Drone Dash" Simulator.
 * hver drone har navn, antall "checkpoints" og en forinkelse(ms delay) per steg.

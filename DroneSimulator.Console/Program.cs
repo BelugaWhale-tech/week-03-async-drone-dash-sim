@@ -37,14 +37,20 @@ static HttpClient DroneDashClient()
             Console.WriteLine($"Vær: {flightLog.Weather.Condition}. {flightLog.Weather.WindEffect} gir {flightLog.Restrictions.ExtraDelayMS} ekstra milisekunder");
             Console.WriteLine($"Reise tid: {flightLog.RecordedFlightTime}");
             Console.WriteLine($"Antall Checkpoints: {flightLog.Checkpoints.Count}");
-
         }
 
         List<Thread> syncGarage = new List<Thread>();
         foreach(var syncDrones in droneGarage)
         {
             var thread = new Thread(() => FlyDroneSync (syncDrones, routeOut));
+            thread.Start();
         }
+
+        foreach(Thread t in syncGarage) //navngitt "t" for å spare tid lol 
+        {
+            t.Join();
+        }
+
     }
 
 
@@ -59,24 +65,19 @@ static HttpClient DroneDashClient()
             calculatedDelay = drone.DelayMs + route.Restrictions.ExtraDelayMS; //legger sammen delays til en samlet delay variabel? 
         }
         
-
         Console.WriteLine($"{drone.Name} prepearing for fligth");
         stopWatch.Start();
 
         foreach(var checkpoint in route.Checkpoints.Take(drone.MaxCheckPoints))
             {   
-            
                 await Task.Delay(calculatedDelay);
                 Console.WriteLine($"Drone {drone.Name} reached {checkpoint}");
-                
-                
             }  
         stopWatch.Stop(); 
         TimeSpan timeSpan = stopWatch.Elapsed;
         return new FlightComplete(drone.Name, route.Checkpoints.Take(drone.MaxCheckPoints).ToList(), route.Weather, route.Restrictions, stopWatch.Elapsed);
-
-        
     }
+
     static void FlyDroneSync(DroneModel drone, RouteInfo route)
     {
         Stopwatch stopWatch = new Stopwatch();
@@ -89,11 +90,6 @@ static HttpClient DroneDashClient()
         }
 
         Console.WriteLine($"Syncdrone {drone.Name} prepearing for flight");
-    
-
-    
-    
-    
     
         foreach(var checkpoint in route.Checkpoints.Take(drone.MaxCheckPoints))
         {    
