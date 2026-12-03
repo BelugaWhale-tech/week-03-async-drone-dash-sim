@@ -17,6 +17,7 @@ Vi bygger en "Async Drone Dash" Simulator.
 DroneModel: Name(string), MaxCheckPoints(int), DelayMS(int)
 
 ## ##
+jaok så vi har ikke lest hele oppgaveteksten. lese over igjen, finne ut om vi faktisk har bygget prosjektet etter oppgaven.
 
 ## ArbeidsFlyt?##
 Har startet på selve prosjektet, laget consoleapp for å håndtere kjøring av programmet, og en webapi for å håndtere HTTP requests. 

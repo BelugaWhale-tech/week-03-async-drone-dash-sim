@@ -44,6 +44,7 @@ static HttpClient DroneDashClient()
         {
             var thread = new Thread(() => FlyDroneSync (syncDrones, routeOut));
             thread.Start();
+            syncGarage.Add(thread);
         }
 
         foreach(Thread t in syncGarage) //navngitt "t" for å spare tid lol 
