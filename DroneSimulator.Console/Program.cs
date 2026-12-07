@@ -1,7 +1,5 @@
-﻿using System.ComponentModel.DataAnnotations;
-using System.Diagnostics;
+﻿using System.Diagnostics;
 using System.Net.Http.Json;
-using System.Security.Cryptography.X509Certificates;
 
 
 
@@ -99,9 +97,9 @@ static HttpClient DroneDashClient()
             Thread.Sleep(calculatedDelay);
             Console.WriteLine($"SyncroDrone {drone.Name} reached {checkpoint}");
         }
+        Console.WriteLine($"SyncDrone {drone.Name} completed");
         stopWatch.Stop();
-        TimeSpan timeSPan = stopWatch.Elapsed;
-
+        TimeSpan timeSpan = stopWatch.Elapsed;
     }
 }  
 
