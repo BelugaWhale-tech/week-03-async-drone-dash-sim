@@ -1,4 +1,5 @@
-﻿using System.Diagnostics;
+﻿using System.ComponentModel.DataAnnotations;
+using System.Diagnostics;
 using System.Net.Http.Json;
 using System.Security.Cryptography.X509Certificates;
 
@@ -51,7 +52,7 @@ static HttpClient DroneDashClient()
         {
             t.Join();
         }
-
+        Console.WriteLine("All drones completed");
     }
 
 
@@ -91,12 +92,15 @@ static HttpClient DroneDashClient()
         }
 
         Console.WriteLine($"Syncdrone {drone.Name} prepearing for flight");
-    
+        stopWatch.Start();
+
         foreach(var checkpoint in route.Checkpoints.Take(drone.MaxCheckPoints))
         {    
             Thread.Sleep(calculatedDelay);
             Console.WriteLine($"SyncroDrone {drone.Name} reached {checkpoint}");
         }
+        stopWatch.Stop();
+        TimeSpan timeSPan = stopWatch.Elapsed;
 
     }
 }  
