@@ -50,7 +50,7 @@ static HttpClient DroneDashClient()
         {
             t.Join();
         }
-        Console.WriteLine("All drones completed");
+        Console.WriteLine("All threadDrones completed");
     }
 
 
