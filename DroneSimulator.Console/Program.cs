@@ -25,17 +25,25 @@ static HttpClient DroneDashClient()
     if(routeOut is not null) 
     {
         Console.WriteLine("## DRONES ARE WAITING ##");
-
-        var flights = droneGarage.Select(drone => FlyDroneAsync(drone,routeOut));
+        try
+        {
+            
+            var flights = droneGarage.Select(drone => FlyDroneAsync(drone,routeOut));
 
         
-        var completedFlights =await Task.WhenAll(flights);
-        foreach(var flightLog in completedFlights)
+            var completedFlights =await Task.WhenAll(flights);
+        
+            foreach(var flightLog in completedFlights)
+            {
+                Console.WriteLine($"Drone: {flightLog.DroneName}");
+                Console.WriteLine($"Vær: {flightLog.Weather.Condition}. {flightLog.Weather.WindEffect} gir {flightLog.Restrictions.ExtraDelayMS} ekstra milisekunder");
+                Console.WriteLine($"Reise tid: {flightLog.RecordedFlightTime}");
+                Console.WriteLine($"Antall Checkpoints: {flightLog.Checkpoints.Count}");
+            }
+        }
+        catch (InvalidOperationException x)
         {
-            Console.WriteLine($"Drone: {flightLog.DroneName}");
-            Console.WriteLine($"Vær: {flightLog.Weather.Condition}. {flightLog.Weather.WindEffect} gir {flightLog.Restrictions.ExtraDelayMS} ekstra milisekunder");
-            Console.WriteLine($"Reise tid: {flightLog.RecordedFlightTime}");
-            Console.WriteLine($"Antall Checkpoints: {flightLog.Checkpoints.Count}");
+            Console.WriteLine(x.Message);
         }
 
         List<Thread> syncGarage = new List<Thread>();
@@ -71,6 +79,10 @@ static HttpClient DroneDashClient()
         foreach(var checkpoint in route.Checkpoints.Take(drone.MaxCheckPoints))
             {   
                 await Task.Delay(calculatedDelay);
+                if( checkpoint == "Checkpoint 5")
+                {
+                    throw new InvalidOperationException("Motorfeil ved checkpoint 5");
+                }
                 Console.WriteLine($"Drone {drone.Name} reached {checkpoint}");
             }  
         stopWatch.Stop(); 
